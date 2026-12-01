@@ -198,7 +198,7 @@ body.lock{overflow:hidden}
 .nav a{color:var(--ink);font-weight:600;text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:8px 18px}
 .nav a:hover{border-color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
-#rg{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(10,18,40,.6)}#rg.on{display:flex}#rg .rc{position:relative;width:100%;max-width:360px;background:var(--card);color:var(--ink);border-radius:20px;padding:28px 22px 24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}#rg h3{margin:0 0 6px;font-family:"Sora","Noto Sans Malayalam",sans-serif;font-size:1.25rem}#rg p{margin:0 0 18px;color:var(--mute)}#rg .rx{position:absolute;top:8px;right:10px;border:0;background:none;color:var(--mute);font-size:1.8rem;line-height:1;cursor:pointer;padding:6px 10px}#rg .gbtn2:hover{filter:brightness(1.1)}</style>
+#rg{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(10,18,40,.6)}#rg.on{display:flex}#rg .rc{position:relative;width:100%;max-width:360px;background:var(--card);color:var(--ink);border-radius:20px;padding:28px 22px 24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}#rg h3{margin:0 0 6px;font-family:"Sora","Noto Sans Malayalam",sans-serif;font-size:1.25rem}#rg p{margin:0 0 18px;color:var(--mute)}#rg .rx{position:absolute;top:8px;right:10px;border:0;background:none;color:var(--mute);font-size:1.8rem;line-height:1;cursor:pointer;padding:6px 10px}#rg .gbtn2:hover{filter:brightness(1.1)}.blrw{position:relative;margin:14px 0}.blri{filter:blur(7px);pointer-events:none;-webkit-user-select:none;user-select:none}.blrb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:auto;display:inline-block;white-space:nowrap;border:0;cursor:pointer;font:inherit}.mlk{position:absolute;inset:0;z-index:3;cursor:pointer;background:transparent}.vh.mlh{cursor:pointer}</style>
 </head>
 <body>
 <div id="rg" role="dialog" aria-modal="true" aria-labelledby="rgt"><div class="rc"><button class="rx" id="rgx" type="button" aria-label="Close">&times;</button><h3 id="rgt">Register to continue</h3><p>ഈ ഭാഗം കാണാൻ രജിസ്റ്റർ ചെയ്യൂ.</p><a class="gbtn2" id="rgb" href="https://sbl-ai-academy.github.io/sbl-academy/register.html" target="_blank" rel="noopener">Register Now</a></div></div>
@@ -395,16 +395,28 @@ document.addEventListener("click",function(e){
  var a=e.target.closest&&e.target.closest('a[href^="#"]');
  if(!a)return;
  var h=a.getAttribute("href");
- if(h==="#home"||h==="#tools"||h==="#")return;
+ if(h==="#home"||h==="#intro"||h==="#")return;
  e.preventDefault();e.stopPropagation();
  if(typeof setDrawer==="function"&&drawer.classList.contains("on"))setDrawer(false);
  openRg()
 },true);
+(function(){var f=document.getElementById("ytML");if(!f)return;var fr=f.parentNode,box=fr.parentNode,h=box.querySelector(".vh");
+var o=document.createElement("div");o.className="mlk";o.setAttribute("role","button");o.setAttribute("tabindex","0");o.setAttribute("aria-label","Machine Learning");
+o.addEventListener("click",openRg);o.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openRg()}});
+fr.appendChild(o);f.setAttribute("tabindex","-1");
+if(h){h.classList.add("mlh");h.addEventListener("click",openRg)}})();
+(function(){var pg=document.getElementById("intro");if(!pg)return;
+var f=document.getElementById("ytML");if(f){var n=f.parentNode.parentNode.querySelector(".vnote");if(n){n.classList.add("blri");n.setAttribute("aria-hidden","true")}}
+var els=[].slice.call(pg.querySelectorAll(".sheet,.note"));if(!els.length)return;
+var w=document.createElement("div");w.className="blrw";els[0].parentNode.insertBefore(w,els[0]);
+var inner=document.createElement("div");inner.className="blri";inner.setAttribute("aria-hidden","true");w.appendChild(inner);
+els.forEach(function(e){inner.appendChild(e)});
+var b=document.createElement("button");b.type="button";b.className="gbtn2 blrb";b.textContent="Register Now to read";b.addEventListener("click",openRg);w.appendChild(b)})();
 document.getElementById("rgx").addEventListener("click",closeRg);
 rg.addEventListener("click",function(e){if(e.target===rg)closeRg()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&rg.classList.contains("on"))closeRg()});
-window.addEventListener("hashchange",function(){if(location.hash&&["#home","#tools"].indexOf(location.hash)<0){history.replaceState(null,"",location.pathname+location.search+"#home");show();openRg()}});
-if(location.hash&&["#home","#tools"].indexOf(location.hash)<0){history.replaceState(null,"",location.pathname+location.search+"#home");show()}
+window.addEventListener("hashchange",function(){if(location.hash&&["#home","#intro"].indexOf(location.hash)<0){history.replaceState(null,"",location.pathname+location.search+"#home");show();openRg()}});
+if(location.hash&&["#home","#intro"].indexOf(location.hash)<0){history.replaceState(null,"",location.pathname+location.search+"#home");show()}
 })();
 document.querySelectorAll(".page").forEach(function(p){
  if(p.id==="home")return;
